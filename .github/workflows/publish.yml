@@ -183,7 +183,7 @@ jobs:
         run: |
           tar -C dist -czf "dist/stripped-keycloak-operator-manifests-${IMAGE_TAG}.tar.gz" operator-manifests
       - name: Attach manifests to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             dist/stripped-keycloak-operator-install-${{ needs.channel.outputs.image_tag }}.yml
