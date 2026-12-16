@@ -44,7 +44,7 @@ source. Image path: `/licenses/temurin/` and `/opt/java/legal/`.
 | --- | --- | --- |
 | BusyBox, apk-tools, alpine-baselayout, scanelf, ssl_client | GPL-2.0-only | https://busybox.net/ https://gitlab.alpinelinux.org/alpine/aports |
 | musl | MIT | https://musl.libc.org/ |
-| Other apk packages | see `/licenses/alpine-packages.txt` | Alpine 3.24.1 |
+| Other apk packages | see `/licenses/alpine-packages.txt` | Alpine 3.24.4 |
 
 BusyBox GPL does not copyleft Keycloak (mere aggregation). Corresponding
 source is offered in `/licenses/SOURCE-OFFER.txt`.

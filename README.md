@@ -5,7 +5,7 @@
 
 This project is not the official Keycloak image, not Red Hat build of Keycloak, and is not affiliated with, endorsed by, or maintained by the Keycloak project, CNCF, the Linux Foundation, Red Hat, IBM, or the Eclipse Foundation. Keycloak is a trademark of The Linux Foundation. Eclipse Temurin is a trademark of the Eclipse Foundation AISBL.
 
-Two images, one repository. Both are Alpine 3.24.1 plus a Temurin musl `jlink` JRE. Official Quay/UBI runtimes are not used. Java is not an apk or RPM package. `apk` is deleted from the final layer.
+Two images, one repository. Both are Alpine 3.24.4 plus a Temurin musl `jlink` JRE. Official Quay/UBI runtimes are not used. Java is not an apk or RPM package. `apk` is deleted from the final layer.
 
 | Image | Path | GHCR |
 | --- | --- | --- |
@@ -58,10 +58,10 @@ Do not override the container command. The official operator Deployment does not
 | --- | --- | --- |
 | [keycloak-26.8.3.tar.gz](https://github.com/keycloak/keycloak/releases/download/26.8.3/keycloak-26.8.3.tar.gz) | 26.8.3 | `93c1f35fe34d210332c54f16ce7feb6e01b4da456baa5d6700d18125b98e2641` |
 | [keycloak-operator:26.8.3](https://quay.io/repository/keycloak/keycloak-operator?tab=tags) | 26.8.3 | `sha256:911d7a9f5616f9a5556fe61eb43e99f7de67159eafae849830827b73882f7906` (OCI index) |
-| Temurin 21 alpine x64 | 21.0.12.1+1 | `bd8824214e42b33333c7f55a039ea078ad6ea6be20d7c5b011c801fb2bdb44f0` |
-| Temurin 21 alpine aarch64 | 21.0.12.1+1 | `8242627927adc90ac2561d0812dd39890ebc21ef09b550bc2e8b93640b8af4f8` |
-| Temurin 25 alpine x64 | 25.0.4.1+1 | `f18648ee5ce45261f50dc9493fdae7ddebaa2a7a857cafda3e2a448a79c03dee` |
-| Temurin 25 alpine aarch64 | 25.0.4.1+1 | `8d19373d427017d86ac87cf6a47ba49746be864832f60b52b7e3b1531c6b2cb8` |
+| Temurin 21 alpine x64 | 21.0.13.1+2 | `87af8e1557222db2a29c9d055c34a317916b4ddbdb91474d04b35229d337193e` |
+| Temurin 21 alpine aarch64 | 21.0.13.1+2 | `8e3ef290b2c182fed0f4318dfb928cde1f5b95bf5c28ff4bb236d38b0b177a74` |
+| Temurin 25 alpine x64 | 25.0.5.1+2 | `dbd75c6332ad995d20b6e25624b84652ef332d6babee4e9ddac3f36ee38d57be` |
+| Temurin 25 alpine aarch64 | 25.0.5.1+2 | `0501ef55ea9ec19b14987def7a73e044cd1748f7f3b97237b49007d387a84a1a` |
 
 Temurin checksums are from the [Adoptium asset API](https://api.adoptium.net/v3/assets/latest/21/hotspot?os=alpine-linux&architecture=x64&image_type=jdk).
 

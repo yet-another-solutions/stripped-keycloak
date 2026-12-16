@@ -10,7 +10,7 @@ Request it via GitHub Issues on:
 
 Or obtain the same source from the upstream locations pinned by the image:
 
-  Alpine 3.24.1 aports:
+  Alpine 3.24.4 aports:
     https://gitlab.alpinelinux.org/alpine/aports
 
   BusyBox (GPL-2.0-only), as packaged by Alpine:
