@@ -6,9 +6,9 @@
 # is UBI + RH OpenJDK wrapping target/quarkus-app/. Copy only that tree.
 
 ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.1
-ARG KEYCLOAK_VERSION=26.7.2
+ARG KEYCLOAK_VERSION=26.8.3
 ARG JAVA_MAJOR=25
-ARG OPERATOR_DIST_IMAGE=quay.io/keycloak/keycloak-operator:26.7.2@sha256:d1a54bc1032891851085625882343bbc8918c87993a0a32ba044640735db91be
+ARG OPERATOR_DIST_IMAGE=quay.io/keycloak/keycloak-operator:26.8.3@sha256:911d7a9f5616f9a5556fe61eb43e99f7de67159eafae849830827b73882f7906
 
 # ---------------------------------------------------------------------------
 # Fetch + jlink Temurin musl JDK
@@ -107,7 +107,7 @@ FROM ${ALPINE_IMAGE}
 
 ARG KEYCLOAK_VERSION
 ARG JAVA_MAJOR
-ARG RELATED_IMAGE_KEYCLOAK=ghcr.io/yet-another-solutions/stripped-keycloak:26.7.2
+ARG RELATED_IMAGE_KEYCLOAK=ghcr.io/yet-another-solutions/stripped-keycloak:26.8.3
 
 ENV LANG=C.UTF-8 \
     JAVA_HOME=/opt/java \

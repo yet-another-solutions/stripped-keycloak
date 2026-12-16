@@ -23,7 +23,7 @@ Or obtain the same source from the upstream locations pinned by the image:
     https://github.com/adoptium/jdk25u
     https://adoptium.net/
 
-  MySQL Connector/J as shipped in the official Keycloak 26.7.2 dist:
+  MySQL Connector/J as shipped in the official Keycloak 26.8.3 dist:
     https://github.com/mysql/mysql-connector-j
 
 This offer does not apply to Apache-2.0 Keycloak or operator code, which is

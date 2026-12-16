@@ -18,7 +18,7 @@ GitHub Actions builds on public runners (Keycloak tarball, Adoptium JDK, and the
 
 | Layer | What it is | What it is not |
 | --- | --- | --- |
-| Keycloak | Official `keycloak-26.7.2.tar.gz`, SHA256 verified | `quay.io/keycloak/keycloak` |
+| Keycloak | Official `keycloak-26.8.3.tar.gz`, SHA256 verified | `quay.io/keycloak/keycloak` |
 | Java | Temurin musl JDK, `jlink`'d (21 default, 25 via `JAVA_MAJOR`) | Alpine or RHEL OpenJDK |
 | OS | Alpine musl, busybox, certs, tz, zlib, libstdc++, fonts | UBI, bash, findutils, locale pack, apk |
 | User | UID 1000, GID 0, `g+rwX` on `/opt/keycloak` | UID 1001 / Bitnami layout |
@@ -37,7 +37,7 @@ Same Alpine + Temurin jlink principle. The official operator image is `ubi9-micr
 
 | Layer | What it is | What it is not |
 | --- | --- | --- |
-| Operator | `quarkus-app` from `quay.io/keycloak/keycloak-operator:26.7.2` (index digest pinned) | UBI micro, RH OpenJDK |
+| Operator | `quarkus-app` from `quay.io/keycloak/keycloak-operator:26.8.3` (index digest pinned) | UBI micro, RH OpenJDK |
 | Java | Temurin musl JDK, `jlink`'d (25 default, to match the official operator) | Alpine or RHEL OpenJDK |
 | OS | Alpine musl, busybox, certs, tz, zlib, libstdc++ | UBI, bash, apk |
 | User | UID 1000, GID 0, `g+rwX` on `/opt/keycloak` | root |
@@ -46,7 +46,7 @@ Same Alpine + Temurin jlink principle. The official operator image is `ubi9-micr
 
 Baked defaults (overridable at deploy time):
 
-- `RELATED_IMAGE_KEYCLOAK=ghcr.io/yet-another-solutions/stripped-keycloak:26.7.2` so the operator does not pull UBI Keycloak
+- `RELATED_IMAGE_KEYCLOAK=ghcr.io/yet-another-solutions/stripped-keycloak:26.8.3` so the operator does not pull UBI Keycloak
 - `KC_OPERATOR_KEYCLOAK_START_OPTIMIZED=true` because the paired server image is already `kc.sh build`'d
 
 Do not override the container command. The official operator Deployment does not set `command`/`args`; probes hit `8080` at `/q/health/live`, `/q/health/ready`, `/q/health/started`.
@@ -56,8 +56,8 @@ Do not override the container command. The official operator Deployment does not
 
 | Artifact | Version | SHA256 / digest |
 | --- | --- | --- |
-| [keycloak-26.7.2.tar.gz](https://github.com/keycloak/keycloak/releases/download/26.7.2/keycloak-26.7.2.tar.gz) | 26.7.2 | `4f3ce3b797a9d98998b7f1a6bd5d2b9832100faea66c48988713a9b23eda5c44` |
-| [keycloak-operator:26.7.2](https://quay.io/repository/keycloak/keycloak-operator?tab=tags) | 26.7.2 | `sha256:d1a54bc1032891851085625882343bbc8918c87993a0a32ba044640735db91be` (OCI index) |
+| [keycloak-26.8.3.tar.gz](https://github.com/keycloak/keycloak/releases/download/26.8.3/keycloak-26.8.3.tar.gz) | 26.8.3 | `93c1f35fe34d210332c54f16ce7feb6e01b4da456baa5d6700d18125b98e2641` |
+| [keycloak-operator:26.8.3](https://quay.io/repository/keycloak/keycloak-operator?tab=tags) | 26.8.3 | `sha256:911d7a9f5616f9a5556fe61eb43e99f7de67159eafae849830827b73882f7906` (OCI index) |
 | Temurin 21 alpine x64 | 21.0.12.1+1 | `bd8824214e42b33333c7f55a039ea078ad6ea6be20d7c5b011c801fb2bdb44f0` |
 | Temurin 21 alpine aarch64 | 21.0.12.1+1 | `8242627927adc90ac2561d0812dd39890ebc21ef09b550bc2e8b93640b8af4f8` |
 | Temurin 25 alpine x64 | 25.0.4.1+1 | `f18648ee5ce45261f50dc9493fdae7ddebaa2a7a857cafda3e2a448a79c03dee` |
@@ -75,8 +75,8 @@ make build-operator
 ```
 
 ```sh
-podman build --format=oci --squash-all -t stripped-keycloak:26.7.2-alpine-jlink -f keycloak/Containerfile .
-podman build --format=oci --squash-all -t stripped-keycloak-operator:26.7.2-alpine-jlink -f operator/Containerfile .
+podman build --format=oci --squash-all -t stripped-keycloak:26.8.3-alpine-jlink -f keycloak/Containerfile .
+podman build --format=oci --squash-all -t stripped-keycloak-operator:26.8.3-alpine-jlink -f operator/Containerfile .
 ```
 
 Java 25 for the server:
@@ -89,29 +89,29 @@ make build-keycloak JAVA_MAJOR=25
 
 No registry secrets. The workflow logs in with `GITHUB_TOKEN` and pushes both packages.
 
-`KEYCLOAK_VERSION` is pinned at `26.7.2`. That is the first public release that fixes [CVE-2026-18963](https://github.com/keycloak/keycloak/issues/51833) (unauthenticated account takeover via reset-credentials). The publish job refuses anything older. Alpine still comes from `docker.io/library/alpine`.
+`KEYCLOAK_VERSION` is pinned at `26.8.3` for the December 2026 security release, including [CVE-2026-127227](https://github.com/keycloak/keycloak/releases/tag/26.8.3) (brokered-login account takeover). The publish job still refuses anything older than `26.7.2`, the first public release that fixes [CVE-2026-18963](https://github.com/keycloak/keycloak/issues/51833). Alpine still comes from `docker.io/library/alpine`.
 
 Push a version tag:
 
 ```sh
-git tag v26.7.2
-git push origin v26.7.2
+git tag v26.8.3
+git push origin v26.8.3
 ```
 
 That builds `linux/amd64` and `linux/arm64` and pushes:
 
-- `ghcr.io/<owner>/stripped-keycloak:26.7.2`
-- `ghcr.io/<owner>/stripped-keycloak:26.7.2-alpine-jlink`
-- `ghcr.io/<owner>/stripped-keycloak:26.7.2-jdk21`
+- `ghcr.io/<owner>/stripped-keycloak:26.8.3`
+- `ghcr.io/<owner>/stripped-keycloak:26.8.3-alpine-jlink`
+- `ghcr.io/<owner>/stripped-keycloak:26.8.3-jdk21`
 - `ghcr.io/<owner>/stripped-keycloak:latest`
-- `ghcr.io/<owner>/stripped-keycloak-operator:26.7.2`
-- `ghcr.io/<owner>/stripped-keycloak-operator:26.7.2-alpine-jlink`
-- `ghcr.io/<owner>/stripped-keycloak-operator:26.7.2-jdk25`
+- `ghcr.io/<owner>/stripped-keycloak-operator:26.8.3`
+- `ghcr.io/<owner>/stripped-keycloak-operator:26.8.3-alpine-jlink`
+- `ghcr.io/<owner>/stripped-keycloak-operator:26.8.3-jdk25`
 - `ghcr.io/<owner>/stripped-keycloak-operator:latest`
 
 `workflow_dispatch` can build the server with JDK 25 or run a dry build without push. Operator Java stays 25.
 
-Pre-release tags (`v26.7.2-pre.1`, `v26.7.2-rc.1`) publish under that tag name, mark the GitHub Release as a pre-release, and do not move `26.7.2` or `latest`.
+Pre-release tags (`v26.8.3-pre.1`, `v26.8.3-rc.1`) publish under that tag name, mark the GitHub Release as a pre-release, and do not move `26.8.3` or `latest`.
 
 The repo is private, so GHCR packages start private. For a Nexus docker-proxy with no GitHub token, set each package visibility to public after the first push (Package settings → Change visibility).
 
@@ -121,15 +121,15 @@ Point CCE at a Nexus docker-proxy for `ghcr.io`, or copy once into a hosted repo
 
 ```sh
 skopeo copy \
-  docker://ghcr.io/<owner>/stripped-keycloak:26.7.2-alpine-jlink \
-  docker://nexus.example.com:18443/<repo>/stripped-keycloak:26.7.2-alpine-jlink
+  docker://ghcr.io/<owner>/stripped-keycloak:26.8.3-alpine-jlink \
+  docker://nexus.example.com:18443/<repo>/stripped-keycloak:26.8.3-alpine-jlink
 
 skopeo copy \
-  docker://ghcr.io/<owner>/stripped-keycloak-operator:26.7.2-alpine-jlink \
-  docker://nexus.example.com:18443/<repo>/stripped-keycloak-operator:26.7.2-alpine-jlink
+  docker://ghcr.io/<owner>/stripped-keycloak-operator:26.8.3-alpine-jlink \
+  docker://nexus.example.com:18443/<repo>/stripped-keycloak-operator:26.8.3-alpine-jlink
 ```
 
-On CCE containerd do not digest-only pin through a proxy that returns `Content-Length: 0`. Use the immutable tag `26.7.2-alpine-jlink`.
+On CCE containerd do not digest-only pin through a proxy that returns `Content-Length: 0`. Use the immutable tag `26.8.3-alpine-jlink`.
 
 
 ## Operator install
@@ -138,8 +138,8 @@ No OLM. No Helm: the Keycloak project does not ship an operator chart ([issue 37
 
 That YAML is not copied into this repo. `scripts/rewrite-operator-manifests.sh` fetches the tag that matches `KEYCLOAK_VERSION` and `sed`-replaces the two Quay image refs:
 
-- `quay.io/keycloak/keycloak-operator:26.7.2` → `ghcr.io/<owner>/stripped-keycloak-operator:26.7.2`
-- `quay.io/keycloak/keycloak:26.7.2` (`RELATED_IMAGE_KEYCLOAK`) → `ghcr.io/<owner>/stripped-keycloak:26.7.2`
+- `quay.io/keycloak/keycloak-operator:26.8.3` → `ghcr.io/<owner>/stripped-keycloak-operator:26.8.3`
+- `quay.io/keycloak/keycloak:26.8.3` (`RELATED_IMAGE_KEYCLOAK`) → `ghcr.io/<owner>/stripped-keycloak:26.8.3`
 
 A `v*` tag runs that script after the images are published and attaches the files to the GitHub Release. CRDs are included unchanged.
 
@@ -153,7 +153,7 @@ From a release asset:
 
 ```sh
 kubectl create namespace keycloak
-kubectl apply -f stripped-keycloak-operator-install-26.7.2.yml
+kubectl apply -f stripped-keycloak-operator-install-26.8.3.yml
 ```
 
 That installs CRDs and the operator Deployment. It does not create a `Keycloak` custom resource.
@@ -165,7 +165,7 @@ keycloak:
   image:
     registry: nexus.example.com:18443
     repository: <repo>/stripped-keycloak
-    tag: 26.7.2-alpine-jlink
+    tag: 26.8.3-alpine-jlink
     imagePullPolicy: IfNotPresent
   containerSecurityContext:
     runAsUser: 1000
@@ -183,7 +183,7 @@ keycloak:
 docker run --rm -p 8080:8080 -p 9000:9000 \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
   -e KC_BOOTSTRAP_ADMIN_PASSWORD=change_me \
-  stripped-keycloak:26.7.2-alpine-jlink start-dev
+  stripped-keycloak:26.8.3-alpine-jlink start-dev
 
 # prod (image already baked for postgres)
 docker run --rm -p 8443:8443 -p 9000:9000 \
@@ -195,7 +195,7 @@ docker run --rm -p 8443:8443 -p 9000:9000 \
   -e KC_HTTPS_CERTIFICATE_FILE=/opt/keycloak/certs/tls.crt \
   -e KC_HTTPS_CERTIFICATE_KEY_FILE=/opt/keycloak/certs/tls.key \
   -v keycloak-tls:/opt/keycloak/certs:ro \
-  stripped-keycloak:26.7.2-alpine-jlink
+  stripped-keycloak:26.8.3-alpine-jlink
 ```
 
 Ports: `8080` HTTP, `8443` HTTPS, `9000` management, `7800`/`57800` JGroups (unused while `KC_CACHE=local`). Persist `/opt/keycloak/data`. Providers go in `/opt/keycloak/providers` before a rebuild.

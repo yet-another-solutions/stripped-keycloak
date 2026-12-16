@@ -8,7 +8,7 @@ Eclipse Foundation.
 
 This image ships:
 
-- The official Keycloak 26.7.2 distribution (Apache-2.0)
+- The official Keycloak 26.8.3 distribution (Apache-2.0)
   https://github.com/keycloak/keycloak
   Dist edits versus the official tarball: Windows launchers (.bat, .ps1)
   removed; `kc.sh build` run at image build with KC_DB=postgres,
@@ -17,7 +17,7 @@ This image ships:
   final layer.
 
 - The Keycloak Operator quarkus-app from
-  quay.io/keycloak/keycloak-operator:26.7.2 (Apache-2.0). UBI and
+  quay.io/keycloak/keycloak-operator:26.8.3 (Apache-2.0). UBI and
   Red Hat OpenJDK are not copied.
   https://github.com/keycloak/keycloak
 

@@ -2,17 +2,17 @@
 
 This repository's Containerfiles and scripts are Apache-2.0 (see `LICENSE`).
 Images built from them also contain the following third-party components.
-Keycloak itself ships no `NOTICE` file; the official 26.7.2 tarball's only
+Keycloak itself ships no `NOTICE` file; the official 26.8.3 tarball's only
 license artifact is `LICENSE.txt`.
 
 ## Keycloak server (operand)
 
 | Component | License | Source |
 | --- | --- | --- |
-| Keycloak 26.7.2 distribution | Apache-2.0 | https://github.com/keycloak/keycloak |
-| MySQL Connector/J 9.6.0 (in the dist) | GPLv2 + Universal FOSS Exception v1.0 | https://github.com/mysql/mysql-connector-j |
-| MariaDB Connector/J 3.5.9 (in the dist) | LGPL-2.1-or-later | https://mariadb.com/kb/en/about-mariadb-connector-j/ |
-| H2 2.4.240 (in the dist) | MPL-2.0 or EPL-1.0 | https://h2database.com/html/license.html |
+| Keycloak 26.8.3 distribution | Apache-2.0 | https://github.com/keycloak/keycloak |
+| MySQL Connector/J 26.7.0 (in the dist) | GPLv2 + Universal FOSS Exception v1.0 | https://github.com/mysql/mysql-connector-j |
+| MariaDB Connector/J 3.5.11 (in the dist) | LGPL-2.1-or-later | https://mariadb.com/kb/en/about-mariadb-connector-j/ |
+| H2 2.5.252 (in the dist) | MPL-2.0 or EPL-1.0 | https://h2database.com/html/license.html |
 
 The official tarball is fetched at build time (`KEYCLOAK_SHA256` in
 `keycloak/Containerfile`). `/opt/keycloak/LICENSE.txt` is kept.
@@ -21,7 +21,7 @@ The official tarball is fetched at build time (`KEYCLOAK_SHA256` in
 
 | Component | License | Source |
 | --- | --- | --- |
-| Operator `quarkus-app` from `quay.io/keycloak/keycloak-operator:26.7.2` | Apache-2.0 | https://github.com/keycloak/keycloak |
+| Operator `quarkus-app` from `quay.io/keycloak/keycloak-operator:26.8.3` | Apache-2.0 | https://github.com/keycloak/keycloak |
 | Rewritten install YAML from `keycloak/keycloak-k8s-resources` | Apache-2.0 | https://github.com/keycloak/keycloak-k8s-resources |
 
 The official operator image does not ship a license file under

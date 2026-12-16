@@ -4,7 +4,7 @@
 # Does not store upstream YAML in git. Output is dist/ (gitignored).
 set -eu
 
-KEYCLOAK_VERSION="${KEYCLOAK_VERSION:-26.7.2}"
+KEYCLOAK_VERSION="${KEYCLOAK_VERSION:-26.8.3}"
 IMAGE_TAG="${IMAGE_TAG:-$KEYCLOAK_VERSION}"
 OWNER="${OWNER:-yet-another-solutions}"
 OWNER="$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')"

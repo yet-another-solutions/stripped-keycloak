@@ -26,10 +26,13 @@ permissions:
 env:
   REGISTRY: ghcr.io
   OWNER: ${{ github.repository_owner }}
-  # CVE-2026-18963 (CVSS 9.1): unauthenticated account takeover via
-  # reset-credentials flow bypass. Fixed in 26.7.2. Do not publish older.
+  # Published pin is 26.8.3 (December 2026 security release, including
+  # CVE-2026-127227). Floor stays 26.7.2: CVE-2026-18963 (CVSS 9.1)
+  # unauthenticated account takeover via reset-credentials is unfixed below
+  # that. Do not publish older.
   # https://github.com/keycloak/keycloak/issues/51833
-  KEYCLOAK_VERSION: "26.7.2"
+  # https://github.com/keycloak/keycloak/releases/tag/26.8.3
+  KEYCLOAK_VERSION: "26.8.3"
 
 jobs:
   channel:

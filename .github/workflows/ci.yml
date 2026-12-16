@@ -61,7 +61,7 @@ jobs:
           tags: ${{ matrix.tag }}
           build-args: |
             JAVA_MAJOR=${{ matrix.java_major }}
-            KEYCLOAK_VERSION=26.7.2
+            KEYCLOAK_VERSION=26.8.3
             KC_DB=postgres
             KC_HEALTH_ENABLED=true
             KC_METRICS_ENABLED=true
@@ -91,8 +91,8 @@ jobs:
       - name: Check Quay images were replaced
         run: |
           f=dist/operator-manifests/kubernetes.yml
-          grep -F 'ghcr.io/yet-another-solutions/stripped-keycloak-operator:26.7.2' "$f"
-          grep -F 'ghcr.io/yet-another-solutions/stripped-keycloak:26.7.2' "$f"
+          grep -F 'ghcr.io/yet-another-solutions/stripped-keycloak-operator:26.8.3' "$f"
+          grep -F 'ghcr.io/yet-another-solutions/stripped-keycloak:26.8.3' "$f"
           if grep -F 'quay.io/keycloak/' "$f"; then
             echo 'leftover quay.io/keycloak refs' >&2
             exit 1

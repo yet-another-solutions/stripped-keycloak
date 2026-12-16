@@ -3,8 +3,8 @@
 # Not FROM quay.io/keycloak/keycloak. Java is not an apk/RPM package.
 
 ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.1
-ARG KEYCLOAK_VERSION=26.7.2
-ARG KEYCLOAK_SHA256=4f3ce3b797a9d98998b7f1a6bd5d2b9832100faea66c48988713a9b23eda5c44
+ARG KEYCLOAK_VERSION=26.8.3
+ARG KEYCLOAK_SHA256=93c1f35fe34d210332c54f16ce7feb6e01b4da456baa5d6700d18125b98e2641
 ARG JAVA_MAJOR=21
 
 # ---------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 IMAGE ?= stripped-keycloak
 OPERATOR_IMAGE ?= stripped-keycloak-operator
-KEYCLOAK_VERSION ?= 26.7.2
+KEYCLOAK_VERSION ?= 26.8.3
 JAVA_MAJOR ?= 21
 OPERATOR_JAVA_MAJOR ?= 25
 PLATFORM ?= linux/amd64
