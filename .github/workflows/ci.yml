@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - master
+      - feat/keycloak-26.8.3-cve-upgrade
 
 permissions:
   contents: read
